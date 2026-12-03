@@ -32,8 +32,6 @@ class Program
                 case "LISTING":
                     while (true)
                     {
-                        
-
                         serverResponse = rd.ReadLine();
 
                         if(serverResponse == "END_LISTING")

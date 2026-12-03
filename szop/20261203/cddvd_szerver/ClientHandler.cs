@@ -32,7 +32,7 @@ class ClientHandler
                         wr.WriteLine("EXIT|Bye!");
                         wr.Flush();
                         Console.WriteLine("Egy kliens kilépett!");
-                        if(user is not null)
+                        if (user is not null)
                         {
                             Program.onlineUsers.Remove(user);
                         }
@@ -54,25 +54,28 @@ class ClientHandler
                         while (!sr.EndOfStream)
                         {
                             string[] userValues = sr.ReadLine().Split('|');
-                            if (userValues[0] == values[1])
+
+                            if (userValues[0] == values[1] && userValues[1] == values[2])
                             {
-                                if(userValues[1] == values[2])
-                                {
-                                    user = userValues[0];
-                                    wr.WriteLine("Sikeres bejelentkezés!");
-                                    Program.onlineUsers.Add(user);
-                                    break;
-                                }
+                                user = userValues[0];
+                                wr.WriteLine("Sikeres bejelentkezés!");
+                                Program.onlineUsers.Add(user);
+                                sr.Close();
+                                break;
                             }
                         }
 
-                        wr.WriteLine("Hibás felhasznalonev vagy jelszo!");
+                        if (user is null)
+                        {
+                            wr.WriteLine("Hibás felhasznalonev vagy jelszo!");
+                        }
                         break;
 
                     case "LOGOUT":
-                        if(user is null)
+                        if (user is null)
                         {
                             wr.WriteLine("Ön nincs bejelentkezve!");
+                            break;
                         }
                         Program.onlineUsers.Remove(user);
                         user = null;
@@ -80,7 +83,19 @@ class ClientHandler
                         break;
 
                     case "ONLINEUSERLIST":
-                        
+                        if (Program.onlineUsers.Count == 0)
+                        {
+                            wr.WriteLine("Nincsenek bejelentkezett felhasználók!");
+                            break;
+                        }
+
+                        wr.WriteLine("LISTING");
+                        foreach (string username in Program.onlineUsers)
+                        {
+                            wr.WriteLine(username);
+                        }
+
+                        wr.WriteLine("END_LISTING");
                         break;
 
                     default:
@@ -106,6 +121,12 @@ class ClientHandler
                 catch (Exception)
                 {
                     Console.WriteLine("Egy kliens szabálytalanul kilépett!!!");
+
+                    if (user is not null)
+                    {
+                        Program.onlineUsers.Remove(user);
+                    }
+                    
                     return;
                 }
 
