@@ -1,0 +1,31 @@
+4) 
+ Készítsünk el egy kliens-szerver alkalmazást az alábbi problémára:
+
+    a szervernek kezelnie kell felhasználókat <User>,
+    CD/DVD-k egy listáját,
+    a felhasználók dvd filmeket kölcsönözhetnek.
+
+A felhasználók adatai:
+
+    név <string>
+    jelszó <string>
+
+A felhasználók adatait egy userek.txt file tartalmazza. A fájlban egy felhasználó adatai egy sorban vannak leírva, <nev>|<jelszo> alakban. (pl.: Malacka|m123
+A szerver induláskor olvassa fel az adatokat.
+
+A DVD filmek adatait egy lista.txt file tartalmazza, egy dvd film adatai egy sorban, | jellel elválasztott formában. A szerver induláskor olvassa fel az "adatbázis" tartalmát. (pl. dvdid|filmcim)
+
+A szervernek támogatni kell az alábbi funkciókat:
+
+    HELP: kilistázza az elérhetõ parancsok neveit és funkcióit
+    LISTA : filmek listázása
+    LOGIN|<nev>|<pass>: Bejelentkezteti az adott felhasználót.
+    LOGOUT: kijelentkezteti az adott klienst a szerverrol
+    KOLCSONZES|<id>: A választott id-jû film kikölcsönzése <értelemszerûen ellenõrízni kell, hogy a film nincs jelenleg kikölcsönözve, és csak login után adhatjuk ki.
+    VISSZAVISZ|<id>: Jelezük, hogy a választott id-ju filmet visszavisszük <ellenõrízni kell hogy az adott film nálunk van-e kölcsönözve, login után>
+    ADDUSER|<acc>|<pass>: Új felhasználó felvétele, csak admin teheti meg
+    USERDEL|<acc>: Felhasználó törlése, csak admin teheti meg
+    USERLIST: Userek listázása, nevek és jelszavak, csak admin teheti meg
+    ONLINEUSERLIST: Online userek listázása. Kiírja kik vannak aktuálisan bejelentkezve a szerverre <login utáni állapot>.
+    EXIT: kommunikáció befejezése, kliens kilép.
+
