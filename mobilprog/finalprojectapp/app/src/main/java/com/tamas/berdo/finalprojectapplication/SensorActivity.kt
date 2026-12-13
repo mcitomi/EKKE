@@ -5,12 +5,9 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
-import android.util.Log
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class SensorActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var sensorManager: SensorManager
@@ -26,11 +23,6 @@ class SensorActivity : AppCompatActivity(), SensorEventListener {
 
 
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
-        val sensors : List<Sensor> = sensorManager.getSensorList(Sensor.TYPE_ALL)
-        for (s: Sensor in sensors) {
-            Log.d("MainActivity", s.name)
-        }
-
         mySensor = if(sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT) != null) {
             sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
         } else {
@@ -59,7 +51,7 @@ class SensorActivity : AppCompatActivity(), SensorEventListener {
 
     override fun onPause() {
         super.onPause()
-        mySensor.also {
+        mySensor?.also {
             sensorManager.unregisterListener(this)
         }
     }

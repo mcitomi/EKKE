@@ -13,7 +13,6 @@ class RecyclerViewAdapter(private val dataSet: MutableList<String>) :
         val textView: TextView
 
         init {
-            // Define click listener for the ViewHolder's View
             textView = view.findViewById(R.id.textView)
         }
     }
