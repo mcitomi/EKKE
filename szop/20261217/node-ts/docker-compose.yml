@@ -1,0 +1,35 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: szop_node_proj_mariadb_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: filmdb
+      MYSQL_USER: filmdb_user
+      MYSQL_PASSWORD: user_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data:/var/lib/mysql
+    networks:
+      - szop_node_proj_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: szop_node_proj_phpmyadmin_ui
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+    ports:
+      - "3033:80"
+    networks:
+      - szop_node_proj_network
+
+networks:
+  szop_node_proj_network:
+    driver: bridge
+    

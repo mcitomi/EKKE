@@ -1,0 +1,234 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "FilmDB NodeJS API",
+    "version": "1.0.0",
+    "description": "Filmek és sorozatok kezelése és Top 10 nézettségi lista."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3030"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "FilmResponse": {
+        "type": "object",
+        "properties": {
+          "filmid": {
+            "type": "integer",
+            "example": 1
+          },
+          "cime": {
+            "type": "string",
+            "example": "Kontroll"
+          },
+          "mufaja": {
+            "type": "string",
+            "example": "Thriller"
+          },
+          "tipus": {
+            "type": "string",
+            "enum": ["film", "sorozat"],
+            "example": "film"
+          },
+          "idotartama": {
+            "type": "integer",
+            "description": "Hossz percben (sorozatnál 1 epizód hossza)",
+            "example": 105
+          },
+          "bemutatas_eve": {
+            "type": "integer",
+            "example": 2003
+          },
+          "kep": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.themoviedb.org/t/p/w600_and_h900_face/wtK8xY4gxSw9Sm85sNjinknQjRq.jpg"
+          }
+        }
+      },
+      "FilmInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "genre_id",
+          "type",
+          "duration_minutes",
+          "release_year",
+          "streaming_release_date",
+          "thumbnail_url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "A besúgó"
+          },
+          "genre_id": {
+            "type": "integer",
+            "example": 2
+          },
+          "type": {
+            "type": "string",
+            "enum": ["film", "sorozat"],
+            "example": "sorozat"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "example": 45
+          },
+          "release_year": {
+            "type": "integer",
+            "example": 2022
+          },
+          "streaming_release_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2022-04-01"
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.themoviedb.org/t/p/w600_and_h900_face/wZOCbdFu3PXciS0645Btp9a6dlX.jpg"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/top10": {
+      "get": {
+        "summary": "Top 10 legnézettebb film/sorozat lekérdezése",
+        "responses": {
+          "200": {
+            "description": "A 10 legnézettebb tartalom listája",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FilmResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/films": {
+      "get": {
+        "summary": "Összes film lekérdezése",
+        "responses": {
+          "200": {
+            "description": "Filmek listája",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FilmResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Új film hozzáadása",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilmInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Létrehozott film adatai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilmResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/films/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Egy film lekérdezése ID alapján",
+        "responses": {
+          "200": {
+            "description": "Film adatai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilmResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nem található"
+          }
+        }
+      },
+      "put": {
+        "summary": "Film módosítása",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilmInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Módosított film adatai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilmResponse"
+                }
+              }
+            },
+            "404": {
+            "description": "Nem található"
+          }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Film törlése",
+        "responses": {
+          "200": {
+            "description": "Sikeres törlés"
+          },
+          "404": {
+            "description": "Nem található"
+          }
+        }
+      }
+    }
+  }
+}
